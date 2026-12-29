@@ -1,0 +1,29 @@
+name: DuoVision Android build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'DuoVision/**'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: yes | sdkmanager --licenses >/dev/null
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK
+        working-directory: DuoVision
+        run: gradle --no-daemon assembleDebug
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DuoVision-debug-apk
+          path: DuoVision/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
