@@ -1,5 +1,15 @@
-# DuoVision
+# DuoVision 0.1.0
 
-Android overlay prototype project. The current source archive is available in this ChatGPT conversation as `DuoVision-source-0.2.0.zip`.
+Android accessibility-overlay prototype for reading visible learning-task text.
 
-This repository path is a placeholder for the project build workflow. Do not treat this README as a working Android application.
+## Build
+Run `gradle assembleDebug` from this directory. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Current scope
+- Android app shell and permissions guidance
+- Accessibility service that extracts visible text nodes
+- Floating overlay showing extracted text
+- No automatic answers, taps, or lesson navigation in this prototype
+
+## Enable
+Install the debug APK, open DuoVision, and enable its accessibility service in Android Settings.
